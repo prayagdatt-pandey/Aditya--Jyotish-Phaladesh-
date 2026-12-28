@@ -47,11 +47,11 @@ final class AdvancedJyotish {
             }
         }
         out.put("grahaDrishti",aspects);
-        out.put("gocharMarriage",transits(birth,lat,lon,ayan,lagna,lagnesh,seventh,seventhLord,positions,moon));
+        out.put("gocharMarriage",transits(birth,lat,lon,ayan,lagna,lagnesh,seventh,seventhLord,positions,moon,asc));
         return out;
     }
 
-    private static JSONArray transits(Date birth,double lat,double lon,double ayan,int lagna,int lagnesh,int seventh,int seventhLord,double[] natal,double moon) throws Exception {
+    private static JSONArray transits(Date birth,double lat,double lon,double ayan,int lagna,int lagnesh,int seventh,int seventhLord,double[] natal,double moon,double asc) throws Exception {
         JSONArray rows=new JSONArray();
         Calendar cal=Calendar.getInstance(TimeZone.getTimeZone("UTC"),Locale.US);
         cal.setTime(new Date()); cal.set(Calendar.DAY_OF_MONTH,15); cal.set(Calendar.HOUR_OF_DAY,12); cal.set(Calendar.MINUTE,0); cal.set(Calendar.SECOND,0);
@@ -80,7 +80,7 @@ final class AdvancedJyotish {
                 JSONObject item=new JSONObject(); item.put("planet",names[i]); item.put("sign",SIGNS[sign]); item.put("retrograde",p.isRetrograde()); item.put("hits",hits); transitList.put(item);
             }
             for(boolean h:targetsHit) if(h) count++;
-            JSONObject row=new JSONObject(); row.put("month",new java.text.SimpleDateFormat("MMMM yyyy",Locale.ENGLISH).format(date));
+            JSONObject row=new JSONObject(); row.put("month",new java.text.SimpleDateFormat("MMMM yyyy",Locale.ENGLISH).format(date)); row.put("dateMillis",date.getTime());
             row.put("transits",transitList); row.put("hitTargetCount",count); row.put("hitCount",score);
             row.put("marriageTransitSupport",count>=2); rows.put(row);
             cal.add(Calendar.MONTH,1);
@@ -97,7 +97,7 @@ final class AdvancedJyotish {
     }
 
     private static final class DashaState { String md,ad; boolean support; }
-    private static DashaState dashaState(Date birth,double moon,Date now,int lagna,int lagnesh,int seventhLord,double[] natal){
+    private static DashaState dashaState(Date birth,double moon,Date now,int lagna,int lagnesh,int seventhLord,double[] natal,double asc){
         DashaState result=new DashaState(); result.md=""; result.ad=""; result.support=false;
         int n=(int)(norm(moon)/NAK_SPAN), start=n%9;
         double elapsed=(norm(moon)-n*NAK_SPAN)/NAK_SPAN;
