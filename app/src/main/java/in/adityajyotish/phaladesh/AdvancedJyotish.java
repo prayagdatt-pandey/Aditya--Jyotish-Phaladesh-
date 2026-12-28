@@ -47,6 +47,15 @@ final class AdvancedJyotish {
             }
         }
         out.put("grahaDrishti",aspects);
+        JSONArray yogas=new JSONArray();
+        int moonSign=(int)(positions[1]/30.0), jupiterSign=(int)(positions[4]/30.0);
+        int moonDistance=(jupiterSign-moonSign+12)%12;
+        if(moonDistance==0 || moonDistance==3 || moonDistance==6 || moonDistance==9) addYoga(yogas,"गजकेसरी योग","चन्द्रमा से गुरु केन्द्र में हैं","गुरु-चन्द्र संबंध से ज्ञान, प्रतिष्ठा और सहयोग के संकेत; बल और पाप प्रभाव भी देखें।");
+        if((int)(positions[0]/30.0)==(int)(positions[3]/30.0)) addYoga(yogas,"बुधादित्य योग","सूर्य और बुध एक राशि में हैं","बुद्धि, अध्ययन और अभिव्यक्ति के संकेत; अस्त/दग्ध अवस्था तथा अंश दूरी जाँचें।");
+        int marsHouse=((int)(positions[2]/30.0)-lagna+12)%12+1;
+        if(marsHouse==1||marsHouse==2||marsHouse==4||marsHouse==7||marsHouse==8||marsHouse==12) addYoga(yogas,"मंगल दोष संकेत","मंगल लग्न से "+marsHouse+"वें भाव में है","यह प्रारम्भिक मंगल-दोष संकेत है; चन्द्र/शुक्र से स्थिति, दृष्टि, राशि और परिहार नियम जाँचे बिना अंतिम निर्णय न लें।");
+        if((int)(positions[2]/30.0)==(int)(positions[6]/30.0)) addYoga(yogas,"मंगल-शनि युति","मंगल और शनि एक राशि में हैं","संयम, संघर्ष और कार्य-दबाव के संकेत; अंश दूरी, भाव और शुभ दृष्टि से फल बदलता है।");
+        out.put("yogas",yogas);
         out.put("gocharMarriage",transits(birth,lat,lon,ayan,lagna,lagnesh,seventh,seventhLord,positions,moon,asc));
         return out;
     }
@@ -96,6 +105,9 @@ final class AdvancedJyotish {
         return rows;
     }
 
+    private static void addYoga(JSONArray a,String name,String rule,String meaning) throws Exception {
+        JSONObject x=new JSONObject(); x.put("name",name); x.put("rule",rule); x.put("meaning",meaning); a.put(x);
+    }
     private static final class DashaState { String md,ad; boolean support; }
     private static DashaState dashaState(Date birth,double moon,Date now,int lagna,int lagnesh,int seventhLord,double[] natal,double asc){
         DashaState result=new DashaState(); result.md=""; result.ad=""; result.support=false;
