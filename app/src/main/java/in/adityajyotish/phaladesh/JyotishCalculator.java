@@ -25,7 +25,8 @@ public final class JyotishCalculator {
             String date=in.getString("dob"), time=in.getString("tob");
             String zone=in.optString("timezone","Asia/Kolkata");
             double lat=in.getDouble("lat"), lon=in.getDouble("lon");
-            if(lat < -90 || lat > 90 || lon < -180 || lon > 180) throw new IllegalArgumentException("अक्षांश/देशांतर सीमा से बाहर हैं।");
+            if(!Double.isFinite(lat) || !Double.isFinite(lon) || lat < -90 || lat > 90 || lon < -180 || lon > 180) throw new IllegalArgumentException("अक्षांश/देशांतर सीमा से बाहर हैं।");
+            if(zone==null || zone.trim().isEmpty() || !isValidTimeZone(zone)) throw new IllegalArgumentException("समय क्षेत्र सही नहीं है; भारत के लिए Asia/Kolkata रखें।");
             SimpleDateFormat fmt=new SimpleDateFormat("yyyy-MM-dd HH:mm",Locale.US);
             fmt.setLenient(false); fmt.setTimeZone(TimeZone.getTimeZone(zone));
             Date birth=fmt.parse(date+" "+time);
@@ -112,6 +113,10 @@ public final class JyotishCalculator {
         result.put("nakshatra",NAK[n]); result.put("birthLord",LORDS[start]);
         result.put("balanceYears",balance); result.put("periods",periods);
         return result;
+    }
+    private static boolean isValidTimeZone(String id){
+        for(String available:TimeZone.getAvailableIDs()) if(available.equals(id)) return true;
+        return false;
     }
     private static String date(long ms){SimpleDateFormat f=new SimpleDateFormat("dd-MM-yyyy",new Locale("hi","IN"));f.setTimeZone(TimeZone.getTimeZone("Asia/Kolkata"));return f.format(new Date(ms));}
     private static double norm(double x){x%=360;return x<0?x+360:x;}
