@@ -1,23 +1,30 @@
 # आदित्य ज्योतिष फलादेश
 
-ऑफलाइन वैदिक ज्योतिष Android ऐप।
+हिंदी Android ऐप — ऑफलाइन जन्मकुंडली एवं वैदिक ज्योतिष गणना।
 
-## उपलब्ध प्रारंभिक सुविधाएँ
-- Android ऐप का प्रारंभिक ढाँचा और ऑफलाइन जन्म-प्रोफाइल स्क्रीन।
-- नाम, जन्मतिथि, जन्मसमय, जन्मस्थान तथा वैकल्पिक अक्षांश/देशांतर का स्थानीय संग्रह।
-- एक से अधिक जन्म प्रोफाइल सुरक्षित रखना, खोलना और हटाना।
-- विंशोत्तरी दशा के लिए Java गणना कोर: चन्द्रमा की निरयन राशि-दीर्घांश मिलने पर जन्म नक्षत्र, जन्म महादशा स्वामी और महादशा शेष निकालता है।
+## इस संस्करण में जोड़ा गया
+- Android WebView आधारित हिंदी ऐप और मोबाइल-अनुकूल नेवीगेशन।
+- जन्म प्रोफाइल स्थानीय मोबाइल स्टोरेज में सुरक्षित, लोड और हटाने की सुविधा।
+- Ephemera ग्रह-गणना लाइब्रेरी (MIT) का Android/JNI आधारित एकीकरण।
+- स्थानीय जन्म समय और समय क्षेत्र से UT/Julian Day रूपांतरण।
+- लाहिड़ी अयनांश के आधार पर निरयन ग्रह स्थिति; सूर्य, चन्द्र, मंगल, बुध, गुरु, शुक्र, शनि, राहु और केतु।
+- लग्न/MC, राशि-आधारित Whole Sign भाव, ग्रहों का भाव-स्थान।
+- चन्द्रमा के नक्षत्र से विंशोत्तरी महादशा शेष, महादशा और अंतर्दशा तालिका।
+- रिपोर्ट स्क्रीन और प्रिंट/PDF संवाद का विकल्प।
 
-## गणना इंजन का चयन
-इस परियोजना के लिए प्राथमिक विकल्प **Swiss Ephemeris Free Edition (AGPL)** रखा गया है, क्योंकि यह उच्च-परिशुद्धता ग्रह-गणना के लिए बना है और इसका AGPL विकल्प बिना Professional License शुल्क के उपलब्ध है। इसके बदले पूरे ऐप के संबंधित स्रोत कोड को AGPL-3.0 या संगत लाइसेंस के अंतर्गत उपलब्ध कराना होगा। परियोजना सार्वजनिक/open-source रहेगी।
+## गणना सेटिंग
+- Ephemeris: Ephemera 1.3.0 (MIT; built-in planetary series, DE440-derived).
+- Ayanamsa: Lahiri.
+- Zodiac: sidereal/nirayana.
+- House display: Whole Sign.
+- Lunar node: mean node; Ketu is 180° opposite Rahu.
+- Planet positions are calculated locally; internet is not needed after APK installation.
 
-यदि भविष्य में ऐप को बंद-स्रोत/प्रोप्राइटरी या अलग व्यावसायिक शर्तों पर वितरित करना हो, तो Swiss Ephemeris Professional License और उसके अनुबंध की आवश्यकता हो सकती है। आधिकारिक लाइसेंस विवरण: https://www.astro.com/swisseph/sweph_r.htm
+## अभी बाकी मॉड्यूल
+गोचर तुलना, शनि-गुरु-मंगल आधारित विवाह-योग सूत्र, योग/दोष नियम, विस्तृत स्वचालित फलादेश और अंतिम ज्योतिषीय परीक्षण अभी इस बिल्ड में पूरे नहीं हैं। इन्हें सक्रिय करने से पहले पराशरी/जैमिनी आदि में प्रयुक्त प्रत्येक नियम और orb/दृष्टि/गणना पद्धति को स्पष्ट कर के नमूना कुंडलियों से जाँचना आवश्यक है। इस संस्करण को अभी पूर्ण अंतिम फलादेश सॉफ्टवेयर न समझें।
 
-**अभी Swiss Ephemeris लाइब्रेरी और ephemeris डेटा इस ऐप में जोड़े नहीं गए हैं।** पहले Java पोर्ट की वर्तमान उपलब्धता, उसके अतिरिक्त लेखक-लाइसेंस, डेटा फाइलों की वितरण शर्तें और Android build compatibility सत्यापित की जाएँगी। उसके बाद ही ग्रह गणना कोड जोड़ा और सत्यापित किया जाएगा।
+## APK बनाना
+GitHub Actions → **Build Android APK** → सफल run → **Artifacts** → `Aditya-Jyotish-Phaladesh-debug-apk` डाउनलोड करें। यह debug APK है, release-signed APK नहीं।
 
-## APK
-GitHub Actions → **Build Android APK** → सफल run → **Artifacts** → `Aditya-Jyotish-Phaladesh-debug-apk` डाउनलोड करें। यह परीक्षण हेतु debug APK है, signed production release नहीं।
-
-## Android Swiss Ephemeris integration status
-
-Android JNI integration की तकनीकी जाँच दर्ज की गई है: [docs/SWISS-EPHEMERIS-ANDROID-ASSESSMENT.md](docs/SWISS-EPHEMERIS-ANDROID-ASSESSMENT.md)। अभी JNI/NDK गणना इंजन और ephemeris डेटा ऐप में शामिल नहीं हैं। वर्तमान `LICENSE` अभी GPL-3.0 है; AGPL आधारित Swiss Ephemeris को जोड़ने/वितरित करने से पहले पूरे प्रोजेक्ट की लाइसेंस संगतता स्पष्ट और सही करनी होगी।
+## लाइसेंस
+ऐप का मौजूदा LICENSE GPL-3.0 है। Ephemera dependency MIT लाइसेंस के अंतर्गत है; उसके copyright/license notice को बनाए रखें।
