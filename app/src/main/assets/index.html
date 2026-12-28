@@ -1,71 +1,64 @@
 <!doctype html>
-<html lang="hi">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>आदित्य ज्योतिष फलादेश</title>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071f49"><title>आदित्य ज्योतिष फलादेश</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#fff8eb;color:#302318;font-family:Arial,sans-serif}
-header{background:linear-gradient(135deg,#7d2411,#d97706);color:white;padding:23px 16px;text-align:center}
-h1{font-size:24px;margin:0 0 6px}header p{margin:0;font-size:14px}
-main{max-width:650px;margin:16px auto;padding:0 13px}.card{background:white;border:1px solid #ead8bd;border-radius:14px;padding:16px;margin-bottom:13px;box-shadow:0 3px 12px #5a321015}
-h2{font-size:18px;margin:0 0 12px;color:#873c12}label{display:block;font-weight:600;margin:11px 0 5px}
-input{width:100%;padding:11px;border:1px solid #cbb99e;border-radius:8px;font-size:16px;background:#fff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-button{border:0;border-radius:9px;padding:12px 15px;background:#a33e12;color:white;font-size:15px;font-weight:bold;margin-top:13px;width:100%}
-button.secondary{background:#efe2d0;color:#633719}button.danger{background:#8c3030}
-.small{font-size:12px;color:#765d42;line-height:1.5}.status{line-height:1.5;color:#55402c}
-.profile{padding:10px 0;border-top:1px solid #eee0cd}.profile strong{display:block}.profile button{width:auto;margin:7px 6px 0 0;padding:8px 12px;font-size:13px}
-</style>
-</head>
+:root{--navy:#071f49;--blue:#0d3971;--gold:#e7ad32;--cream:#fff6df;--ink:#2c241b;--red:#9b2519}
+*{box-sizing:border-box}body{margin:0;background:#fff8e9;color:var(--ink);font-family:Arial,"Noto Sans Devanagari",sans-serif}
+header{background:radial-gradient(circle at 50% 0,#9b4b16,#071f49 70%);color:#fff;text-align:center;padding:19px 14px 15px;border-bottom:4px solid var(--gold)}
+header .om{font-size:34px;color:#ffcf47}h1{font-size:25px;margin:2px 0 5px;color:#ffe6a0;text-shadow:1px 2px #24100a}header p{margin:0;font-size:13px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);background:var(--navy);position:sticky;top:0;z-index:5;border-bottom:2px solid var(--gold)}
+nav button{margin:0;border-radius:0;background:transparent;color:white;padding:12px 3px;font-size:12px;border-right:1px solid #496184}
+main{max-width:760px;margin:14px auto;padding:0 12px}.card{background:#fffdf7;border:1px solid #e2c98e;border-radius:14px;padding:15px;margin-bottom:13px;box-shadow:0 3px 12px #4c32101a}
+h2{font-size:18px;margin:0 0 12px;color:#8b3a12}.sub{font-size:13px;color:#725c42;line-height:1.55}
+label{display:block;font-weight:700;margin:10px 0 5px;font-size:14px}input,select{width:100%;padding:11px;border:1px solid #c9b58e;border-radius:8px;font-size:16px;background:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;border-radius:9px;padding:12px 14px;background:linear-gradient(120deg,#a83c12,#d57a19);color:#fff;font-size:15px;font-weight:bold;margin-top:12px;width:100%}
+.secondary{background:#e9dfcd;color:#54351c}.blue{background:linear-gradient(120deg,#071f49,#14539a)}.hidden{display:none!important}
+#status{font-size:13px;line-height:1.5;color:#624b2e}.pill{display:inline-block;background:#f7e7bf;color:#6a350e;border-radius:30px;padding:5px 9px;font-size:12px;margin:2px}
+.table{width:100%;border-collapse:collapse;font-size:13px}.table th,.table td{padding:8px 5px;border-bottom:1px solid #eadfc9;text-align:left}.table th{color:#7e3715;background:#fff3d8}
+.kundli{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.house{background:#fff5df;border:1px solid #d58a25;min-height:92px;border-radius:7px;padding:6px;font-size:12px}.house b{color:#a52d1d;font-size:14px}.house small{display:block;color:#5a452c;margin-top:4px}
+.profile{border-top:1px solid #eee0cd;padding:10px 0}.profile button{width:auto;margin:7px 6px 0 0;padding:8px 11px;font-size:12px}
+.reporthead{text-align:center;color:#7e3411}.metric{display:grid;grid-template-columns:1fr 1fr;gap:8px}.metric div{background:#fff3d8;border-radius:8px;padding:10px}.metric strong{display:block;color:#8b3210;margin-bottom:4px}
+@media(min-width:600px){.kundli{grid-template-columns:repeat(4,1fr)}}
+@media print{nav,.noprint,.btn{display:none!important}body{background:white}.card{box-shadow:none;break-inside:avoid}main{max-width:100%}}
+</style></head>
 <body>
-<header><h1>आदित्य ज्योतिष फलादेश</h1><p>ऑफलाइन वैदिक ज्योतिष सॉफ्टवेयर</p></header>
+<header><div class="om">ॐ</div><h1>आदित्य ज्योतिष फलादेश</h1><p>जन्मकुण्डली • ग्रह गणना • दशा • गोचर • फलादेश</p></header>
+<nav class="noprint"><button onclick="show('birth')">जन्म विवरण</button><button onclick="show('chart')">कुंडली</button><button onclick="show('dasha')">दशा</button><button onclick="show('report')">रिपोर्ट</button></nav>
 <main>
-<section class="card">
-<h2>जन्म विवरण</h2>
-<label for="person">नाम</label><input id="person" placeholder="नाम लिखें">
-<div class="grid">
-<div><label for="dob">जन्म तिथि</label><input id="dob" type="date"></div>
-<div><label for="tob">जन्म समय</label><input id="tob" type="time"></div>
-</div>
-<label for="place">जन्म स्थान</label><input id="place" placeholder="नगर, जिला, राज्य">
-<div class="grid">
-<div><label for="lat">अक्षांश (Latitude)</label><input id="lat" type="number" step="0.000001" placeholder="जैसे 29.643"></div>
-<div><label for="lon">देशांतर (Longitude)</label><input id="lon" type="number" step="0.000001" placeholder="जैसे 79.432"></div>
-</div>
-<button onclick="saveProfile()">विवरण सुरक्षित करें</button>
-<button class="secondary" onclick="clearForm()">नया विवरण भरें</button>
-<p id="status" class="status" aria-live="polite">सभी प्रोफाइल इसी मोबाइल में सुरक्षित रहेंगी।</p>
+<section class="card" id="birth">
+<h2>जन्म विवरण भरें</h2>
+<div class="grid"><div><label>नाम</label><input id="person" placeholder="जातक का नाम"></div><div><label>जन्म स्थान</label><input id="place" placeholder="नगर, जिला, राज्य"></div></div>
+<div class="grid"><div><label>जन्म तिथि</label><input id="dob" type="date"></div><div><label>जन्म समय</label><input id="tob" type="time"></div></div>
+<div class="grid"><div><label>अक्षांश (Latitude)</label><input id="lat" type="number" step="0.000001" placeholder="जैसे 29.643"></div><div><label>देशांतर (Longitude)</label><input id="lon" type="number" step="0.000001" placeholder="जैसे 79.432"></div></div>
+<label>समय क्षेत्र (Time Zone)</label><input id="timezone" value="Asia/Kolkata">
+<button class="btn" onclick="calculate()">ग्रह गणना एवं कुंडली बनाएँ</button>
+<button class="btn secondary" onclick="saveProfile()">जन्म विवरण सुरक्षित करें</button>
+<p id="status">सही ग्रह गणना के लिए जन्म स्थान के अक्षांश और देशांतर आवश्यक हैं। ऐप गणना ऑफलाइन करता है।</p>
 </section>
-<section class="card">
-<h2>सुरक्षित जन्म प्रोफाइल</h2><div id="profiles"><p class="small">अभी कोई प्रोफाइल सेव नहीं है।</p></div>
+<section class="card" id="profiles">
+<h2>सुरक्षित जन्म प्रोफाइल</h2><div id="profileList"><p class="sub">अभी कोई प्रोफाइल सेव नहीं है।</p></div>
 </section>
-<section class="card">
-<h2>गणना इंजन की स्थिति</h2>
-<p>जन्म विवरण और स्थान निर्देशांक दर्ज करने की सुविधा तैयार है। अगला तकनीकी चरण Swiss Ephemeris आधारित निरयन ग्रह-स्थिति, लग्न, भाव और दशा गणना को जोड़ना तथा प्रमाणित उदाहरणों से जाँचना है।</p>
-<p class="small">इस बिल्ड में अभी ग्रहों की वास्तविक गणना या फलादेश उपलब्ध नहीं है। इसे पूर्ण कुंडली सॉफ्टवेयर न मानें।</p>
-</section>
+<section class="card hidden" id="chart"><h2>जन्म कुंडली — उत्तर भारतीय शैली</h2><div id="summary" class="metric"></div><div id="kundli" class="kundli"></div><h2 style="margin-top:18px">ग्रह स्थिति</h2><div style="overflow:auto"><table class="table"><thead><tr><th>ग्रह</th><th>राशि</th><th>अंश</th><th>भाव</th><th>गति</th></tr></thead><tbody id="planetRows"></tbody></table></div></section>
+<section class="card hidden" id="dasha"><h2>विंशोत्तरी महादशा एवं अंतर्दशा</h2><div id="dashaInfo" class="sub"></div><div id="dashaRows"></div></section>
+<section class="card hidden" id="report"><h2>ज्योतिषीय रिपोर्ट</h2><div id="reportBody" class="sub">पहले जन्म विवरण भरकर गणना करें।</div><button class="btn blue noprint" onclick="window.print()">रिपोर्ट प्रिंट / PDF सेव करें</button></section>
+<section class="card"><h2>सॉफ्टवेयर सूचना</h2><p class="sub">ग्रह-स्थिति इंजन: Ephemera (MIT), अंतर्निहित उच्च-परिशुद्धता ग्रह श्रृंखला। निरयन गणना: लाहिड़ी अयनांश। भाव-राशि प्रदर्शन: Whole Sign. जन्म समय को दिए गए समय क्षेत्र से UT में बदला जाता है।</p><p class="sub">यह संस्करण जन्मकुंडली, ग्रह-स्थिति, लग्न, राशि-आधारित भाव और विंशोत्तरी दशा/अंतर्दशा की गणना करता है। गोचर तुलना, योग-निर्णय और विस्तृत स्वचालित फलादेश अगले मॉड्यूल में जोड़े जाएँगे; वे अभी सक्रिय नहीं हैं।</p></section>
 </main>
 <script>
-const ids=["person","dob","tob","place","lat","lon"];
-const key="aditya_birth_profiles_v1";
+const ids=["person","place","dob","tob","lat","lon","timezone"],key="aditya_birth_profiles_v2";let last=null;
+function status(t){document.getElementById("status").textContent=t}
+function show(id){["birth","chart","dasha","report"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id));}
+function data(){const o={};ids.forEach(x=>o[x]=document.getElementById(x).value.trim());return o}
 function getProfiles(){try{return JSON.parse(localStorage.getItem(key)||"[]")}catch(e){return []}}
-function setStatus(s){document.getElementById("status").textContent=s}
-function clearForm(){ids.forEach(id=>document.getElementById(id).value="");setStatus("नया जन्म विवरण भरें।")}
-function saveProfile(){
- const p={};ids.forEach(id=>p[id]=document.getElementById(id).value.trim());
- if(!p.person||!p.dob||!p.tob||!p.place){setStatus("नाम, जन्म तिथि, जन्म समय और जन्म स्थान भरना आवश्यक है।");return;}
- if((p.lat&&!p.lon)||(!p.lat&&p.lon)){setStatus("अक्षांश और देशांतर दोनों भरें या दोनों खाली छोड़ें।");return;}
- const all=getProfiles();const index=all.findIndex(x=>x.person===p.person&&x.dob===p.dob&&x.tob===p.tob&&x.place===p.place);
- if(index>=0)all[index]=p;else all.push(p);
- localStorage.setItem(key,JSON.stringify(all));renderProfiles();setStatus("जन्म विवरण मोबाइल में सुरक्षित हो गया।");
-}
-function loadProfile(i){const p=getProfiles()[i];ids.forEach(id=>document.getElementById(id).value=p[id]||"");setStatus("प्रोफाइल लोड हो गई।")}
-function removeProfile(i){const all=getProfiles();all.splice(i,1);localStorage.setItem(key,JSON.stringify(all));renderProfiles();setStatus("प्रोफाइल इस ऐप से हटाई गई।")}
-function renderProfiles(){const all=getProfiles();const root=document.getElementById("profiles");root.innerHTML="";
- if(!all.length){root.innerHTML='<p class="small">अभी कोई प्रोफाइल सेव नहीं है।</p>';return;}
- all.forEach((p,i)=>{const d=document.createElement("div");d.className="profile";const s=document.createElement("strong");s.textContent=p.person;const meta=document.createElement("span");meta.className="small";meta.textContent=p.dob+" • "+p.tob+" • "+p.place;const load=document.createElement("button");load.textContent="खोलें";load.onclick=()=>loadProfile(i);const del=document.createElement("button");del.textContent="हटाएँ";del.className="danger";del.onclick=()=>removeProfile(i);d.append(s,meta,load,del);root.append(d);});
-}
+function saveProfile(){const p=data();if(!p.person||!p.place||!p.dob||!p.tob){status("नाम, जन्म स्थान, तिथि और समय भरना आवश्यक है।");return}if(!p.lat||!p.lon){status("प्रोफाइल सेव हो सकती है, पर कुंडली गणना के लिए अक्षांश और देशांतर भी भरें।");return}let a=getProfiles();let i=a.findIndex(x=>x.person===p.person&&x.dob===p.dob&&x.tob===p.tob&&x.place===p.place);if(i<0)a.push(p);else a[i]=p;localStorage.setItem(key,JSON.stringify(a));renderProfiles();status("जन्म विवरण इस मोबाइल में सुरक्षित हो गया।")}
+function loadProfile(i){const p=getProfiles()[i];ids.forEach(x=>document.getElementById(x).value=p[x]||"");status("प्रोफाइल लोड हो गई।")}
+function removeProfile(i){let a=getProfiles();a.splice(i,1);localStorage.setItem(key,JSON.stringify(a));renderProfiles()}
+function renderProfiles(){let root=document.getElementById("profileList"),a=getProfiles();root.innerHTML="";if(!a.length){root.innerHTML='<p class="sub">अभी कोई प्रोफाइल सेव नहीं है।</p>';return}a.forEach((p,i)=>{let d=document.createElement("div");d.className="profile";let b=document.createElement("b");b.textContent=p.person+" — "+p.place;let s=document.createElement("div");s.className="sub";s.textContent=p.dob+" • "+p.tob;let l=document.createElement("button");l.className="btn blue";l.textContent="खोलें";l.onclick=()=>loadProfile(i);let r=document.createElement("button");r.className="btn secondary";r.textContent="हटाएँ";r.onclick=()=>removeProfile(i);d.append(b,s,l,r);root.append(d)})}
+function calculate(){const p=data();if(!p.person||!p.dob||!p.tob||!p.place||!p.lat||!p.lon){status("कृपया सभी जन्म विवरण और अक्षांश/देशांतर भरें।");return}if(!window.Android||!Android.calculate){status("गणना इंजन उपलब्ध नहीं है। ऐप को अपडेट/रीबिल्ड करना होगा।");return}try{status("ग्रहों की गणना हो रही है…");const r=JSON.parse(Android.calculate(JSON.stringify(p)));if(r.error){status("गणना नहीं हुई: "+r.error);return}last={input:p,result:r};renderResult(r,p);status("गणना पूरी हुई। सभी परिणाम ऑफलाइन तैयार किए गए।");show("chart")}catch(e){status("गणना त्रुटि: "+e.message)}}
+function deg(v){let d=Math.floor(v),m=Math.floor((v-d)*60),s=Math.round((((v-d)*60)-m)*60);return d+"° "+m+"' "+s+'"'}
+function renderResult(r,p){document.getElementById("summary").innerHTML='<div><strong>लग्न</strong>'+r.lagnaSign+'</div><div><strong>अयनांश (लाहिड़ी)</strong>'+deg(r.ayanamsa)+'</div><div><strong>जन्म स्थान</strong>'+p.place+'</div><div><strong>MC</strong>'+deg(r.mc)+'</div>';
+let by={};r.planets.forEach(x=>{(by[x.house]??=[]).push(x.name+(x.retrograde?" व.":""))});let k=document.getElementById("kundli");k.innerHTML="";r.houses.forEach(h=>{let d=document.createElement("div");d.className="house";d.innerHTML="<b>भाव "+h.house+"</b><small>"+h.sign+"</small><small>"+(by[h.house]||[]).join(" • ")+"</small>";k.append(d)});
+document.getElementById("planetRows").innerHTML=r.planets.map(x=>"<tr><td>"+x.name+"</td><td>"+x.sign+"</td><td>"+deg(x.degree)+"</td><td>"+x.house+"</td><td>"+(x.retrograde?"वक्री":"मार्गी")+"</td></tr>").join("");
+const d=r.dasha;document.getElementById("dashaInfo").innerHTML="<p>जन्म नक्षत्र: <b>"+d.nakshatra+"</b> | जन्म महादशा: <b>"+d.birthLord+"</b> | शेष: <b>"+d.balanceYears.toFixed(2)+" वर्ष</b></p>";
+document.getElementById("dashaRows").innerHTML=d.periods.map((m,i)=>"<details "+(i===0?"open":"")+"><summary><b>"+m.lord महादशा</b> — "+m.start+" से "+m.end+"</summary><div style='overflow:auto'><table class='table'><tr><th>अंतर्दशा</th><th>आरम्भ</th><th>समाप्ति</th></tr>"+m.antardasha.map(a=>"<tr><td>"+a.lord+"</td><td>"+a.start+"</td><td>"+a.end+"</td></tr>").join("")+"</table></div></details>").join("");
+document.getElementById("reportBody").innerHTML="<div class='reporthead'><h2>आदित्य ज्योतिष फलादेश</h2><b>"+p.person+"</b></div><p>जन्म: "+p.dob+" • "+p.tob+" • "+p.place+"</p><p>लग्न: <b>"+r.lagnaSign+"</b> | जन्म नक्षत्र: <b>"+d.nakshatra+"</b> | जन्म महादशा: <b>"+d.birthLord+"</b></p><p>ग्रहों की स्थिति और विंशोत्तरी दशा का विस्तृत विवरण कुंडली एवं दशा अनुभाग में उपलब्ध है।</p>";}
 renderProfiles();
-</script>
-</body></html>
+</script></body></html>
