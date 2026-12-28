@@ -83,28 +83,29 @@ public final class JyotishCalculator {
         int start=n%9;
         double balance=YEARS[start]*(1-elapsed);
         JSONArray periods=new JSONArray();
-        Calendar cal=Calendar.getInstance(TimeZone.getTimeZone("UTC"),Locale.US);
-        cal.setTimeInMillis(birthMillis);
-        cal.add(Calendar.DAY_OF_YEAR,(int)Math.round(balance*YEAR_DAYS));
-        long firstEnd=cal.getTimeInMillis();
-        long cursor=birthMillis;
+        long birthStart=birthMillis;
+        long cursor=birthMillis-(long)(YEARS[start]*elapsed*YEAR_DAYS*86400000.0);
         for(int k=0;k<9;k++){
             int idx=(start+k)%9;
-            double duration=(k==0?balance:YEARS[idx]);
-            long end=(k==0?firstEnd:cursor+(long)(duration*YEAR_DAYS));
+            long mdEnd=cursor+(long)(YEARS[idx]*YEAR_DAYS*86400000.0);
+            long visibleStart=Math.max(cursor,birthStart);
             JSONObject md=new JSONObject();
-            md.put("lord",LORDS[idx]); md.put("years",duration);
-            md.put("start",date(cursor)); md.put("end",date(end));
+            md.put("lord",LORDS[idx]);
+            md.put("years",(mdEnd-visibleStart)/(YEAR_DAYS*86400000.0));
+            md.put("start",date(visibleStart)); md.put("end",date(mdEnd));
             JSONArray ad=new JSONArray();
             long adCursor=cursor;
             for(int j=0;j<9;j++){
                 int sub=(idx+j)%9;
-                double adDays=duration*YEARS[sub]/120.0*YEAR_DAYS;
-                long adEnd=adCursor+(long)adDays;
-                JSONObject a=new JSONObject(); a.put("lord",LORDS[sub]); a.put("start",date(adCursor)); a.put("end",date(adEnd)); ad.put(a);
+                long adEnd=adCursor+(long)(YEARS[idx]*YEARS[sub]/120.0*YEAR_DAYS*86400000.0);
+                if(adEnd>birthStart){
+                    JSONObject a=new JSONObject();
+                    a.put("lord",LORDS[sub]); a.put("start",date(Math.max(adCursor,birthStart))); a.put("end",date(adEnd));
+                    ad.put(a);
+                }
                 adCursor=adEnd;
             }
-            md.put("antardasha",ad); periods.put(md); cursor=end;
+            md.put("antardasha",ad); periods.put(md); cursor=mdEnd;
         }
         JSONObject result=new JSONObject();
         result.put("nakshatra",NAK[n]); result.put("birthLord",LORDS[start]);
