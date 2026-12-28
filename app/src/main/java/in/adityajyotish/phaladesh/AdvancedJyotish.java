@@ -63,47 +63,55 @@ final class AdvancedJyotish {
     private static JSONArray transits(Date birth,double lat,double lon,double ayan,int lagna,int lagnesh,int seventh,int seventhLord,double[] natal,double moon,double asc) throws Exception {
         JSONArray rows=new JSONArray();
         Calendar cal=Calendar.getInstance(TimeZone.getTimeZone("UTC"),Locale.US);
-        cal.setTime(new Date()); cal.set(Calendar.DAY_OF_MONTH,15); cal.set(Calendar.HOUR_OF_DAY,12); cal.set(Calendar.MINUTE,0); cal.set(Calendar.SECOND,0);
+        cal.setTime(new Date()); cal.add(Calendar.MONTH,1); cal.set(Calendar.DAY_OF_MONTH,15);
+        cal.set(Calendar.HOUR_OF_DAY,12); cal.set(Calendar.MINUTE,0); cal.set(Calendar.SECOND,0);
         for(int m=0;m<12;m++){
             Date date=cal.getTime();
             double jd=Ephemera.julianDates(date).getUt(), tt=Ephemera.utToTt(jd);
             double correction=Ephemera.ayanamsa(Ayanamsa.LAHIRI,tt)+Ephemera.nutation(tt).getLongitude();
+            DashaState ds=dashaState(birth,moon,date,lagna,lagnesh,seventhLord,natal,asc);
+            int mdIndex=planetIndex(ds.md), adIndex=planetIndex(ds.ad);
             Body[] bodies={Body.JUPITER,Body.SATURN,Body.MARS};
             String[] names={"गुरु","शनि","मंगल"};
             int[][] offsets={{5,7,9},{3,7,10},{4,7,8}};
             JSONArray transitList=new JSONArray();
             int score=0, count=0;
-            boolean[] targetsHit=new boolean[5];
-            int[] targetSigns={lagna,(lagna+6)%12,(int)(natal[lagnesh]/30.0),(int)(natal[seventhLord]/30.0),(int)(natal[5]/30.0)};
-            String[] targetNames={"लग्न","सप्तम भाव","लग्नेश","सप्तमेश","शुक्र"};
+            boolean[] targetsHit=new boolean[7];
+            int[] targetSigns={lagna,(lagna+6)%12,(int)(natal[lagnesh]/30.0),(int)(natal[seventhLord]/30.0),(int)(natal[5]/30.0),mdIndex<0?-1:(int)(natal[mdIndex]/30.0),adIndex<0?-1:(int)(natal[adIndex]/30.0)};
+            String[] targetNames={"लग्न","सप्तम भाव","लग्नेश","सप्तमेश","शुक्र","महादशा स्वामी","अंतर्दशा स्वामी"};
             for(int i=0;i<3;i++){
                 Position p=Ephemera.position(bodies[i],jd,true);
                 int sign=(int)(norm(p.getLongitude()-correction)/30.0);
                 JSONArray hits=new JSONArray();
                 for(int t=0;t<targetSigns.length;t++){
+                    if(targetSigns[t]<0) continue;
                     int distance=(targetSigns[t]-sign+12)%12+1;
                     boolean hit=false;
                     for(int off:offsets[i]) if(distance==off) hit=true;
-                    if(hit){hits.put(targetNames[t]);targetsHit[t]=true;score++; }
+                    if(hit){hits.put(targetNames[t]);targetsHit[t]=true;score++;}
                 }
-                JSONObject item=new JSONObject(); item.put("planet",names[i]); item.put("sign",SIGNS[sign]); item.put("retrograde",p.isRetrograde()); item.put("hits",hits); transitList.put(item);
+                JSONObject item=new JSONObject(); item.put("planet",names[i]); item.put("sign",SIGNS[sign]);
+                item.put("retrograde",p.isRetrograde()); item.put("hits",hits); transitList.put(item);
             }
             for(boolean h:targetsHit) if(h) count++;
-            JSONObject row=new JSONObject(); row.put("month",new java.text.SimpleDateFormat("MMMM yyyy",Locale.ENGLISH).format(date)); row.put("dateMillis",date.getTime());
-            row.put("transits",transitList); row.put("hitTargetCount",count); row.put("hitCount",score);
-            row.put("marriageTransitSupport",count>=2); rows.put(row);
-            cal.add(Calendar.MONTH,1);
-        }
-        // Evaluate each forecast month's own Mahadasha and Antardasha.
-        for(int i=0;i<rows.length();i++){
-            JSONObject row=rows.getJSONObject(i);
-            DashaState ds=dashaState(birth,moon,new Date(row.getLong("dateMillis")),lagna,lagnesh,seventhLord,natal,asc);
+            JSONObject row=new JSONObject();
+            row.put("month",new java.text.SimpleDateFormat("MMMM yyyy",Locale.ENGLISH).format(date));
+            row.put("dateMillis",date.getTime()); row.put("transits",transitList);
+            row.put("hitTargetCount",count); row.put("hitCount",score);
+            row.put("marriageTransitSupport",count>=2);
             row.put("currentMahadasha",ds.md); row.put("currentAntardasha",ds.ad);
             row.put("dashaSupport",ds.support);
-            row.put("marriageWindowCandidate",ds.support && row.getBoolean("marriageTransitSupport"));
-            row.put("interpretation",row.getBoolean("marriageWindowCandidate")?"दशा और गोचर दोनों में संकेत; अन्य जन्मकुंडली/नवांश योग से पुष्टि करें":row.getBoolean("marriageTransitSupport")?"गोचर समर्थन है, दशा समर्थन अलग से आवश्यक":"संयुक्त गोचर समर्थन सीमित");
+            row.put("marriageWindowCandidate",ds.support && count>=2);
+            row.put("interpretation",row.getBoolean("marriageWindowCandidate")?"दशा और गोचर दोनों में संकेत; अन्य जन्मकुंडली/नवांश योग से पुष्टि करें":count>=2?"गोचर समर्थन है, दशा समर्थन अलग से आवश्यक":"संयुक्त गोचर समर्थन सीमित");
+            rows.put(row);
+            cal.add(Calendar.MONTH,1);
         }
         return rows;
+    }
+
+    private static int planetIndex(String name){
+        for(int i=0;i<NAMES.length;i++) if(NAMES[i].equals(name)) return i;
+        return -1;
     }
 
     private static void addYoga(JSONArray a,String name,String rule,String meaning) throws Exception {
