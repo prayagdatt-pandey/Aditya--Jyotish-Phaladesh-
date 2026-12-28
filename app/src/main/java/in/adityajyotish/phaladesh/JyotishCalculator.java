@@ -66,7 +66,8 @@ public final class JyotishCalculator {
             out.put("ayanamsa",ayan); out.put("julianDayUT",jd); out.put("ascendant",asc);
             out.put("lagnaSign",SIGNS[lagnaSign]); out.put("mc",norm(angles.getMc()-correction));
             out.put("planets",planets); out.put("houses",houses);
-            out.put("dasha",dasha(moon,birth.getTime()));\n            out.put("advanced",AdvancedJyotish.build(birth,lat,lon,ayan,moon,asc,planets));
+            out.put("dasha",dasha(moon,birth.getTime()));
+            out.put("advanced",AdvancedJyotish.build(birth,lat,lon,ayan,moon,asc,planets));
             out.put("engine","Ephemera DE440-series; Lahiri; apparent geocentric positions");
             return out;
         } catch(Exception e) {
