@@ -17,3 +17,7 @@
 
 ## APK
 GitHub Actions → **Build Android APK** → सफल run → **Artifacts** → `Aditya-Jyotish-Phaladesh-debug-apk` डाउनलोड करें। यह परीक्षण हेतु debug APK है, signed production release नहीं।
+
+## Android Swiss Ephemeris integration status
+
+Android JNI integration की तकनीकी जाँच दर्ज की गई है: [docs/SWISS-EPHEMERIS-ANDROID-ASSESSMENT.md](docs/SWISS-EPHEMERIS-ANDROID-ASSESSMENT.md)। अभी JNI/NDK गणना इंजन और ephemeris डेटा ऐप में शामिल नहीं हैं। वर्तमान `LICENSE` अभी GPL-3.0 है; AGPL आधारित Swiss Ephemeris को जोड़ने/वितरित करने से पहले पूरे प्रोजेक्ट की लाइसेंस संगतता स्पष्ट और सही करनी होगी।
