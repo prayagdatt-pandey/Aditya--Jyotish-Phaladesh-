@@ -86,7 +86,7 @@ final class AdvancedJyotish {
             cal.add(Calendar.MONTH,1);
         }
         // Dasha support is evaluated independently and explicitly shown; it is not silently treated as a guaranteed event.
-        DashaState ds=dashaState(birth,moon,new Date());
+        DashaState ds=dashaState(birth,moon,new Date(),lagna,lagnesh,seventhLord,natal);
         for(int i=0;i<rows.length();i++){
             JSONObject row=rows.getJSONObject(i);
             row.put("currentMahadasha",ds.md); row.put("currentAntardasha",ds.ad);
@@ -120,13 +120,16 @@ final class AdvancedJyotish {
             }
             cursor=mdEnd;
         }
-        int[] marriageLords={seventhLordPlaceholder(),5,1,2,3,4,6};
-        result.support=isMarriageLord(result.md) || isMarriageLord(result.ad);
+        int[] relevant={seventhLord,5,SIGN_LORD[(lagna+1)%12],SIGN_LORD[(lagna+4)%12],SIGN_LORD[(lagna+10)%12]};
+        int d9Lagna=(lagna*9)%12;
+        int d9SeventhLord=SIGN_LORD[(d9Lagna+6)%12];
+        result.support=isRelevant(result.md,relevant,d9SeventhLord) || isRelevant(result.ad,relevant,d9SeventhLord);
         return result;
     }
-    private static int seventhLordPlaceholder(){return 0;}
-    private static boolean isMarriageLord(String x){
-        return x.equals("शुक्र")||x.equals("चन्द्र")||x.equals("मंगल")||x.equals("बुध")||x.equals("गुरु")||x.equals("शनि")||x.equals("सूर्य")||x.equals("राहु")||x.equals("केतु");
+    private static boolean isRelevant(String x,int[] relevant,int d9SeventhLord){
+        if(x.equals("शुक्र") || x.equals(LORD[d9SeventhLord])) return true;
+        for(int lord:relevant) if(x.equals(NAMES[lord])) return true;
+        return false;
     }
     private static double norm(double x){x%=360.0;return x<0?x+360.0:x;}
 }
