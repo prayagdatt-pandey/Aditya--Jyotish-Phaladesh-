@@ -101,18 +101,17 @@ final class AdvancedJyotish {
         DashaState result=new DashaState(); result.md=""; result.ad=""; result.support=false;
         int n=(int)(norm(moon)/NAK_SPAN), start=n%9;
         double elapsed=(norm(moon)-n*NAK_SPAN)/NAK_SPAN;
-        long cursor=birth.getTime();
+        long cursor=birth.getTime()-(long)(YEARS[start]*elapsed*YEAR_DAYS*86400000.0);
         long nowMs=now.getTime();
         for(int k=0;k<18;k++){
             int md=(start+k)%9;
-            double mdYears=(k==0?YEARS[md]*(1.0-elapsed):YEARS[md]);
-            long mdEnd=cursor+(long)(mdYears*YEAR_DAYS*86400000.0);
+            long mdEnd=cursor+(long)(YEARS[md]*YEAR_DAYS*86400000.0);
             if(nowMs>=cursor && nowMs<mdEnd){
                 result.md=LORD[md];
                 long ac=cursor;
                 for(int j=0;j<9;j++){
                     int ad=(md+j)%9;
-                    long ae=ac+(long)(mdYears*YEARS[ad]/120.0*YEAR_DAYS*86400000.0);
+                    long ae=ac+(long)(YEARS[md]*YEARS[ad]/120.0*YEAR_DAYS*86400000.0);
                     if(nowMs>=ac && nowMs<ae){ result.ad=LORD[ad]; break; }
                     ac=ae;
                 }
@@ -120,8 +119,8 @@ final class AdvancedJyotish {
             }
             cursor=mdEnd;
         }
-        int[] relevant={seventhLord,5,SIGN_LORD[(lagna+1)%12],SIGN_LORD[(lagna+4)%12],SIGN_LORD[(lagna+10)%12]};
-        int d9Lagna=(lagna*9)%12;
+        int[] relevant={lagnesh,seventhLord,5,SIGN_LORD[(lagna+1)%12],SIGN_LORD[(lagna+4)%12],SIGN_LORD[(lagna+10)%12]};
+        int d9Lagna=(int)(norm(asc*9.0)/30.0);
         int d9SeventhLord=SIGN_LORD[(d9Lagna+6)%12];
         result.support=isRelevant(result.md,relevant,d9SeventhLord) || isRelevant(result.ad,relevant,d9SeventhLord);
         return result;
