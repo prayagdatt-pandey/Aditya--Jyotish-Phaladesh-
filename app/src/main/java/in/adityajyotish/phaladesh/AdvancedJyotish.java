@@ -97,7 +97,7 @@ final class AdvancedJyotish {
     }
 
     private static final class DashaState { String md,ad; boolean support; }
-    private static DashaState dashaState(Date birth,double moon,Date now){
+    private static DashaState dashaState(Date birth,double moon,Date now,int lagna,int lagnesh,int seventhLord,double[] natal){
         DashaState result=new DashaState(); result.md=""; result.ad=""; result.support=false;
         int n=(int)(norm(moon)/NAK_SPAN), start=n%9;
         double elapsed=(norm(moon)-n*NAK_SPAN)/NAK_SPAN;
