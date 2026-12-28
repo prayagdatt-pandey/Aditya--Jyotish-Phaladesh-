@@ -27,11 +27,11 @@ final class AdvancedJyotish {
         JSONArray nav=new JSONArray(), nakshatras=new JSONArray();
         for(int i=0;i<9;i++){
             double x=positions[i], inSign=x%30.0;
-            int sign=(int)(x/30.0), d9=(sign*9+(int)(inSign/(30.0/9.0)))%12;
-            int nk=(int)(x/NAK_SPAN), pada=(int)((x-nk*NAK_SPAN)/(NAK_SPAN/4.0))+1;
+            int d9=navamsaSign(x);
+            int nk=nakshatraIndex(x), pada=nakshatraPada(x);
             JSONObject n=new JSONObject(); n.put("planet",NAMES[i]); n.put("sign",SIGNS[d9]); n.put("signIndex",d9);
             n.put("degree",norm(x*9.0)%30.0); n.put("house",((d9-(int)(norm(asc*9.0)/30.0)+12)%12)+1); nav.put(n);
-            JSONObject q=new JSONObject(); q.put("planet",NAMES[i]); q.put("nakshatra",NAK[Math.min(26,nk)]); q.put("pada",Math.min(4,pada)); nakshatras.put(q);
+            JSONObject q=new JSONObject(); q.put("planet",NAMES[i]); q.put("nakshatra",NAK[nk]); q.put("pada",pada); nakshatras.put(q);
         }
         out.put("navamsa",nav); out.put("nakshatras",nakshatras);
         out.put("lagnesh",NAMES[lagnesh]); out.put("seventhLord",NAMES[seventhLord]);
@@ -151,5 +151,24 @@ final class AdvancedJyotish {
         for(int lord:relevant) if(x.equals(NAMES[lord])) return true;
         return false;
     }
-    private static double norm(double x){x%=360.0;return x<0?x+360.0:x;}
+    static int navamsaSign(double longitude){
+        double x=norm(longitude), inSign=x%30.0;
+        int sign=(int)(x/30.0), division=(int)Math.floor(inSign/(30.0/9.0));
+        return (sign*9+division)%12;
+    }
+    static int nakshatraIndex(double longitude){
+        return Math.min(26,(int)Math.floor(norm(longitude)/NAK_SPAN));
+    }
+    static int nakshatraPada(double longitude){
+        double x=norm(longitude);
+        int n=nakshatraIndex(x);
+        return Math.min(4,(int)Math.floor((x-n*NAK_SPAN)/(NAK_SPAN/4.0))+1);
+    }
+    static int houseFromLagna(int planetSign,int lagnaSign){
+        return (planetSign-lagnaSign+12)%12+1;
+    }
+    static int vimshottariLordIndex(double moonLongitude){
+        return nakshatraIndex(moonLongitude)%9;
+    }
+    static double norm(double x){x%=360.0;return x<0?x+360.0:x;}
 }
