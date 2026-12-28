@@ -94,12 +94,13 @@ final class AdvancedJyotish {
             row.put("marriageTransitSupport",count>=2); rows.put(row);
             cal.add(Calendar.MONTH,1);
         }
-        // Dasha support is evaluated independently and explicitly shown; it is not silently treated as a guaranteed event.
-        DashaState ds=dashaState(birth,moon,new Date(),lagna,lagnesh,seventhLord,natal);
+        // Evaluate each forecast month's own Mahadasha and Antardasha.
         for(int i=0;i<rows.length();i++){
             JSONObject row=rows.getJSONObject(i);
+            DashaState ds=dashaState(birth,moon,new Date(row.getLong("dateMillis")),lagna,lagnesh,seventhLord,natal,asc);
             row.put("currentMahadasha",ds.md); row.put("currentAntardasha",ds.ad);
-            row.put("dashaSupport",ds.support); row.put("marriageWindowCandidate",ds.support && row.getBoolean("marriageTransitSupport"));
+            row.put("dashaSupport",ds.support);
+            row.put("marriageWindowCandidate",ds.support && row.getBoolean("marriageTransitSupport"));
             row.put("interpretation",row.getBoolean("marriageWindowCandidate")?"दशा और गोचर दोनों में संकेत; अन्य जन्मकुंडली/नवांश योग से पुष्टि करें":row.getBoolean("marriageTransitSupport")?"गोचर समर्थन है, दशा समर्थन अलग से आवश्यक":"संयुक्त गोचर समर्थन सीमित");
         }
         return rows;
