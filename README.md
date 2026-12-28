@@ -1,2 +1,17 @@
-# Aditya--Jyotish-Phaladesh-
-Offline Vedic Astrology Software.
+# आदित्य ज्योतिष फलादेश
+
+ऑफलाइन वैदिक ज्योतिष Android ऐप का प्रारंभिक प्रोजेक्ट।
+
+## अभी उपलब्ध
+- Android ऐप का प्रारंभिक ढाँचा
+- बिना इंटरनेट अनुमति के चलने वाली जन्म-विवरण स्क्रीन
+- नाम, जन्मतिथि, जन्मसमय और जन्मस्थान को इसी डिवाइस पर सुरक्षित रखना
+- GitHub Actions से Debug APK build करना
+
+## अभी बाकी
+यह अभी पूर्ण ज्योतिष गणना सॉफ्टवेयर नहीं है। सटीक लग्न, निरयन ग्रह-स्थिति, भाव, दशा और फलादेश के लिए Swiss Ephemeris लाइब्रेरी/डेटा तथा गणना मॉड्यूल जोड़ना और सत्यापित करना बाकी है।
+
+## APK कैसे मिलेगा
+GitHub में **Actions** टैब खोलें → **Build Android APK** workflow चुनें → सफल run खोलें → **Artifacts** में `Aditya-Jyotish-Phaladesh-debug-apk` डाउनलोड करें। ZIP खोलने पर `app-debug.apk` मिलेगा।
+
+यह Debug APK परीक्षण के लिए है; इसे अभी Play Store रिलीज़ या signed production APK न समझें।
