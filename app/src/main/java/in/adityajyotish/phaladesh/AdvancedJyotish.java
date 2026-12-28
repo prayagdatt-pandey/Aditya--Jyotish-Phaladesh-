@@ -30,7 +30,7 @@ final class AdvancedJyotish {
             int sign=(int)(x/30.0), d9=(sign*9+(int)(inSign/(30.0/9.0)))%12;
             int nk=(int)(x/NAK_SPAN), pada=(int)((x-nk*NAK_SPAN)/(NAK_SPAN/4.0))+1;
             JSONObject n=new JSONObject(); n.put("planet",NAMES[i]); n.put("sign",SIGNS[d9]); n.put("signIndex",d9);
-            n.put("degree",norm(x*9.0)%30.0); n.put("house",((d9-lagna+12)%12)+1); nav.put(n);
+            n.put("degree",norm(x*9.0)%30.0); n.put("house",((d9-(int)(norm(asc*9.0)/30.0)+12)%12)+1); nav.put(n);
             JSONObject q=new JSONObject(); q.put("planet",NAMES[i]); q.put("nakshatra",NAK[Math.min(26,nk)]); q.put("pada",Math.min(4,pada)); nakshatras.put(q);
         }
         out.put("navamsa",nav); out.put("nakshatras",nakshatras);
@@ -127,7 +127,7 @@ final class AdvancedJyotish {
         return result;
     }
     private static boolean isRelevant(String x,int[] relevant,int d9SeventhLord){
-        if(x.equals("शुक्र") || x.equals(LORD[d9SeventhLord])) return true;
+        if(x.equals("शुक्र") || x.equals(NAMES[d9SeventhLord])) return true;
         for(int lord:relevant) if(x.equals(NAMES[lord])) return true;
         return false;
     }
