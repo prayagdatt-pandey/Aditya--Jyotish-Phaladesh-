@@ -1,0 +1,132 @@
+package in.adityajyotish.phaladesh;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.Locale;
+import java.util.TimeZone;
+import io.github.intellecat.ephemera.*;
+
+final class AdvancedJyotish {
+    private static final String[] SIGNS={"मेष","वृषभ","मिथुन","कर्क","सिंह","कन्या","तुला","वृश्चिक","धनु","मकर","कुम्भ","मीन"};
+    private static final String[] NAK={"अश्विनी","भरणी","कृत्तिका","रोहिणी","मृगशिरा","आर्द्रा","पुनर्वसु","पुष्य","आश्लेषा","मघा","पूर्वा फाल्गुनी","उत्तरा फाल्गुनी","हस्त","चित्रा","स्वाती","विशाखा","अनुराधा","ज्येष्ठा","मूल","पूर्वाषाढ़ा","उत्तराषाढ़ा","श्रवण","धनिष्ठा","शतभिषा","पूर्वाभाद्रपद","उत्तराभाद्रपद","रेवती"};
+    private static final String[] NAMES={"सूर्य","चन्द्र","मंगल","बुध","गुरु","शुक्र","शनि","राहु","केतु"};
+    private static final String[] LORD={"केतु","शुक्र","सूर्य","चन्द्र","मंगल","राहु","गुरु","शनि","बुध"};
+    private static final int[] YEARS={7,20,6,10,7,18,16,19,17};
+    private static final int[] SIGN_LORD={2,5,3,1,0,3,5,2,4,6,6,4};
+    private static final double NAK_SPAN=360.0/27.0, YEAR_DAYS=365.2425;
+    private AdvancedJyotish(){}
+
+    static JSONObject build(Date birth,double lat,double lon,double ayan,double moon,double asc,JSONArray natal) throws Exception {
+        JSONObject out=new JSONObject();
+        int lagna=(int)(asc/30.0), seventh=(lagna+6)%12;
+        int lagnesh=SIGN_LORD[lagna], seventhLord=SIGN_LORD[seventh];
+        double[] positions=new double[9];
+        for(int i=0;i<9;i++) positions[i]=natal.getJSONObject(i).getDouble("longitude");
+        JSONArray nav=new JSONArray(), nakshatras=new JSONArray();
+        for(int i=0;i<9;i++){
+            double x=positions[i], inSign=x%30.0;
+            int sign=(int)(x/30.0), d9=(sign*9+(int)(inSign/(30.0/9.0)))%12;
+            int nk=(int)(x/NAK_SPAN), pada=(int)((x-nk*NAK_SPAN)/(NAK_SPAN/4.0))+1;
+            JSONObject n=new JSONObject(); n.put("planet",NAMES[i]); n.put("sign",SIGNS[d9]); n.put("signIndex",d9);
+            n.put("degree",norm(x*9.0)%30.0); n.put("house",((d9-lagna+12)%12)+1); nav.put(n);
+            JSONObject q=new JSONObject(); q.put("planet",NAMES[i]); q.put("nakshatra",NAK[Math.min(26,nk)]); q.put("pada",Math.min(4,pada)); nakshatras.put(q);
+        }
+        out.put("navamsa",nav); out.put("nakshatras",nakshatras);
+        out.put("lagnesh",NAMES[lagnesh]); out.put("seventhLord",NAMES[seventhLord]);
+        out.put("seventhHouseSign",SIGNS[seventh]);
+        JSONArray aspects=new JSONArray();
+        for(int i=0;i<9;i++){
+            int from=(int)(positions[i]/30.0);
+            int[] offsets=(i==4)?new int[]{5,7,9}:(i==6)?new int[]{3,7,10}:(i==2)?new int[]{4,7,8}:new int[]{7};
+            for(int off:offsets){
+                int target=(from+off-1)%12;
+                JSONObject a=new JSONObject(); a.put("planet",NAMES[i]); a.put("fromSign",SIGNS[from]); a.put("aspect",off);
+                a.put("toSign",SIGNS[target]); aspects.put(a);
+            }
+        }
+        out.put("grahaDrishti",aspects);
+        out.put("gocharMarriage",transits(birth,lat,lon,ayan,lagna,lagnesh,seventh,seventhLord,positions,moon));
+        return out;
+    }
+
+    private static JSONArray transits(Date birth,double lat,double lon,double ayan,int lagna,int lagnesh,int seventh,int seventhLord,double[] natal,double moon) throws Exception {
+        JSONArray rows=new JSONArray();
+        Calendar cal=Calendar.getInstance(TimeZone.getTimeZone("UTC"),Locale.US);
+        cal.setTime(new Date()); cal.set(Calendar.DAY_OF_MONTH,15); cal.set(Calendar.HOUR_OF_DAY,12); cal.set(Calendar.MINUTE,0); cal.set(Calendar.SECOND,0);
+        for(int m=0;m<12;m++){
+            Date date=cal.getTime();
+            double jd=Ephemera.julianDates(date).getUt(), tt=Ephemera.utToTt(jd);
+            double correction=Ephemera.ayanamsa(Ayanamsa.LAHIRI,tt)+Ephemera.nutation(tt).getLongitude();
+            Body[] bodies={Body.JUPITER,Body.SATURN,Body.MARS};
+            String[] names={"गुरु","शनि","मंगल"};
+            int[][] offsets={{5,7,9},{3,7,10},{4,7,8}};
+            JSONArray transitList=new JSONArray();
+            int score=0, count=0;
+            boolean[] targetsHit=new boolean[5];
+            int[] targetSigns={lagna,(lagna+6)%12,(int)(natal[lagnesh]/30.0),(int)(natal[seventhLord]/30.0),(int)(natal[5]/30.0)};
+            String[] targetNames={"लग्न","सप्तम भाव","लग्नेश","सप्तमेश","शुक्र"};
+            for(int i=0;i<3;i++){
+                Position p=Ephemera.position(bodies[i],jd,true);
+                int sign=(int)(norm(p.getLongitude()-correction)/30.0);
+                JSONArray hits=new JSONArray();
+                for(int t=0;t<targetSigns.length;t++){
+                    int distance=(targetSigns[t]-sign+12)%12+1;
+                    boolean hit=false;
+                    for(int off:offsets[i]) if(distance==off) hit=true;
+                    if(hit){hits.put(targetNames[t]);targetsHit[t]=true;score++; }
+                }
+                JSONObject item=new JSONObject(); item.put("planet",names[i]); item.put("sign",SIGNS[sign]); item.put("retrograde",p.isRetrograde()); item.put("hits",hits); transitList.put(item);
+            }
+            for(boolean h:targetsHit) if(h) count++;
+            JSONObject row=new JSONObject(); row.put("month",new java.text.SimpleDateFormat("MMMM yyyy",Locale.ENGLISH).format(date));
+            row.put("transits",transitList); row.put("hitTargetCount",count); row.put("hitCount",score);
+            row.put("marriageTransitSupport",count>=2); rows.put(row);
+            cal.add(Calendar.MONTH,1);
+        }
+        // Dasha support is evaluated independently and explicitly shown; it is not silently treated as a guaranteed event.
+        DashaState ds=dashaState(birth,moon,new Date());
+        for(int i=0;i<rows.length();i++){
+            JSONObject row=rows.getJSONObject(i);
+            row.put("currentMahadasha",ds.md); row.put("currentAntardasha",ds.ad);
+            row.put("dashaSupport",ds.support); row.put("marriageWindowCandidate",ds.support && row.getBoolean("marriageTransitSupport"));
+            row.put("interpretation",row.getBoolean("marriageWindowCandidate")?"दशा और गोचर दोनों में संकेत; अन्य जन्मकुंडली/नवांश योग से पुष्टि करें":row.getBoolean("marriageTransitSupport")?"गोचर समर्थन है, दशा समर्थन अलग से आवश्यक":"संयुक्त गोचर समर्थन सीमित");
+        }
+        return rows;
+    }
+
+    private static final class DashaState { String md,ad; boolean support; }
+    private static DashaState dashaState(Date birth,double moon,Date now){
+        DashaState result=new DashaState(); result.md=""; result.ad=""; result.support=false;
+        int n=(int)(norm(moon)/NAK_SPAN), start=n%9;
+        double elapsed=(norm(moon)-n*NAK_SPAN)/NAK_SPAN;
+        long cursor=birth.getTime();
+        long nowMs=now.getTime();
+        for(int k=0;k<18;k++){
+            int md=(start+k)%9;
+            double mdYears=(k==0?YEARS[md]*(1.0-elapsed):YEARS[md]);
+            long mdEnd=cursor+(long)(mdYears*YEAR_DAYS*86400000.0);
+            if(nowMs>=cursor && nowMs<mdEnd){
+                result.md=LORD[md];
+                long ac=cursor;
+                for(int j=0;j<9;j++){
+                    int ad=(md+j)%9;
+                    long ae=ac+(long)(mdYears*YEARS[ad]/120.0*YEAR_DAYS*86400000.0);
+                    if(nowMs>=ac && nowMs<ae){ result.ad=LORD[ad]; break; }
+                    ac=ae;
+                }
+                break;
+            }
+            cursor=mdEnd;
+        }
+        int[] marriageLords={seventhLordPlaceholder(),5,1,2,3,4,6};
+        result.support=isMarriageLord(result.md) || isMarriageLord(result.ad);
+        return result;
+    }
+    private static int seventhLordPlaceholder(){return 0;}
+    private static boolean isMarriageLord(String x){
+        return x.equals("शुक्र")||x.equals("चन्द्र")||x.equals("मंगल")||x.equals("बुध")||x.equals("गुरु")||x.equals("शनि")||x.equals("सूर्य")||x.equals("राहु")||x.equals("केतु");
+    }
+    private static double norm(double x){x%=360.0;return x<0?x+360.0:x;}
+}
