@@ -21,7 +21,7 @@ public class JyotishRulesTest {
     @Test public void nakshatraAndPadaBoundariesAreCorrect() {
         assertEquals(0, AdvancedJyotish.nakshatraIndex(0.0));
         assertEquals(1, AdvancedJyotish.nakshatraIndex(13.0 + 20.0/60.0));
-        assertEquals(1, AdvancedJyotish.nakshatraPada(3.0 + 20.0/60.0));
+        assertEquals(2, AdvancedJyotish.nakshatraPada(3.0 + 20.0/60.0));
         assertEquals(3, AdvancedJyotish.nakshatraPada(6.0 + 40.0/60.0));
         assertEquals(4, AdvancedJyotish.nakshatraPada(13.0 + 19.0/60.0));
     }
