@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>आदित्य ज्योतिष फलादेश</title>
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#fff8eb;color:#302318;font-family:Arial,sans-serif}
+header{background:linear-gradient(135deg,#8b2d12,#d97706);color:white;padding:24px 18px;text-align:center}
+h1{font-size:25px;margin:0 0 7px}header p{margin:0;font-size:14px}
+main{max-width:620px;margin:18px auto;padding:0 14px}.card{background:white;border:1px solid #ead8bd;border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 3px 12px #5a321015}
+h2{font-size:19px;margin:0 0 14px;color:#873c12}label{display:block;font-weight:600;margin:12px 0 6px}
+input{width:100%;padding:12px;border:1px solid #cbb99e;border-radius:8px;font-size:16px;background:#fff}
+button{border:0;border-radius:9px;padding:13px 18px;background:#a33e12;color:white;font-size:16px;font-weight:bold;margin-top:16px;width:100%}
+#status{line-height:1.6;color:#55402c}.note{font-size:13px;color:#765d42;line-height:1.5}
+</style>
+</head>
+<body>
+<header><h1>आदित्य ज्योतिष फलादेश</h1><p>ऑफलाइन वैदिक ज्योतिष सॉफ्टवेयर</p></header>
+<main>
+<section class="card">
+<h2>जन्म विवरण</h2>
+<label for="person">नाम</label><input id="person" placeholder="नाम लिखें">
+<label for="dob">जन्म तिथि</label><input id="dob" type="date">
+<label for="tob">जन्म समय</label><input id="tob" type="time">
+<label for="place">जन्म स्थान</label><input id="place" placeholder="नगर, जिला, राज्य">
+<button onclick="saveData()">जन्म विवरण सुरक्षित करें</button>
+<p id="status" aria-live="polite">आपका विवरण इसी मोबाइल में सुरक्षित रहेगा।</p>
+</section>
+<section class="card">
+<h2>गणना स्थिति</h2>
+<p>यह प्रारंभिक ऑफलाइन ऐप ढाँचा है। सटीक लग्न, ग्रहों की निरयन स्थिति, भाव एवं दशा निकालने के लिए Swiss Ephemeris डेटा और गणना मॉड्यूल अगली build में जोड़ा जाना बाकी है।</p>
+<p class="note">अभी इस संस्करण को पूर्ण फलादेश या प्रमाणिक कुंडली गणना के रूप में उपयोग न करें।</p>
+</section>
+</main>
+<script>
+const fields=["person","dob","tob","place"];
+function saveData(){
+ const data={}; fields.forEach(id=>data[id]=document.getElementById(id).value);
+ if(!data.person||!data.dob||!data.tob||!data.place){document.getElementById("status").textContent="कृपया चारों जन्म विवरण भरें।";return;}
+ localStorage.setItem("aditya_birth_data",JSON.stringify(data));
+ document.getElementById("status").textContent="जन्म विवरण इस मोबाइल में सुरक्षित हो गया।";
+}
+try{const d=JSON.parse(localStorage.getItem("aditya_birth_data")||"null");if(d){fields.forEach(id=>document.getElementById(id).value=d[id]||"");document.getElementById("status").textContent="पहले सुरक्षित किया गया विवरण लोड हो गया।";}}catch(e){}
+</script>
+</body></html>
